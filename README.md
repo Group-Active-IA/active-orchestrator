@@ -51,3 +51,14 @@ npx skills add https://github.com/Group-Active-IA/active-orchestrator
 ## License
 
 MIT
+
+### Machine-readable phase catalog
+
+`assets/phase-catalog.json` lists the phases in checklist order, including
+required selection, variants and the documented standalone action where
+available. An action of `null` means the phase has no standalone entrypoint.
+This file describes capabilities. Project progress still comes from
+`.active-orchestrator-state.json`.
+
+When updating the phase table in `SKILL.md`, update the JSON in the same change.
+Run `python3 -B -m unittest discover -s tests` to check the two descriptions agree.
