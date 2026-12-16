@@ -162,5 +162,17 @@ class FoundationContract(unittest.TestCase):
         self.assertIn("without rewriting the files", resume)
 
 
+    def test_evolving_a_founded_project_previews_impact_before_writing(self):
+        section = (Path(__file__).resolve().parents[1] / "SKILL.md").read_text(encoding="utf-8").split("## Evolve a founded project", 1)[1].split("## Checklist and approval", 1)[0]
+        for text in ("Impact, read-only", "explicit approval", "`evolutions`", "never reruns foundation"):
+            self.assertIn(text, section)
+
+
+    def test_closing_a_cycle_always_refreshes_agent_instructions(self):
+        section = (Path(__file__).resolve().parents[1] / "SKILL.md").read_text(encoding="utf-8").split("## Evolve a founded project", 1)[1].split("## Checklist and approval", 1)[0]
+        for text in ("Closing a cycle", "**The last one always runs**"):
+            self.assertIn(text, section)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3,12 +3,16 @@ name: active-orchestrator
 description: >
   Recommend a direct route or coordinate project foundation. Preview a selectable
   plan, reuse existing artifacts, delegate the chosen phases and resume safely.
+  Also evolves a founded project when new features arrive, the plan changes or a
+  finished cycle such as the MVP has to be archived.
   Trigger: /active-orchestrator:init (in Claude Code: /active-orchestrator init) or
-  requests to start or resume foundation.
+  requests to start or resume foundation; /active-orchestrator evolve or requests
+  to add features after the MVP, to change the plan of a founded project or to
+  archive or close the MVP.
 license: MIT
 metadata:
   author: juancruzrobledo
-  version: "2.10"
+  version: "2.11"
 ---
 
 # Active Orchestrator
@@ -23,6 +27,45 @@ or involves coordination or durable decisions. One day is a reference. Explain
 the recommendation briefly, allow the user to correct the route, and wait for their
 choice. Reassess if scope or coordination grows. The direct route has no foundation writes,
 installations or sub-skill dispatches.
+
+A founded project (usable `knowledge-base/` and `CHANGES.md`) that receives new
+features or a changed decision, or closes a finished cycle, uses "Evolve a founded project" instead of a new
+foundation. A single small change stays on the direct route.
+
+## Evolve a founded project
+
+Entrypoint `:evolve` (`/active-orchestrator evolve` in Claude Code). It updates the
+current documents so no agent works from stale context. It never reruns foundation.
+
+1. **Gather the change.** Ask what is added, replaced or dropped, and who approves
+   it. **Closing a cycle** (the roadmap is done, for example the MVP) is valid with
+   or without new work: ask the cycle name, archive what was finished and plan the
+   next work if there is any. Report unfinished fichas and ask what to do with them. Use `discovery-research` only when the new features need research.
+2. **Impact, read-only.** Ask `kb-creator` and `roadmap-generator` in their `update`
+   variant for impact only. Add the agent instruction files, the visual system and,
+   in team mode, the affected members. Show one list: documents to rewrite, fichas
+   added, changed, retired or archived, fichas in progress, decisions contradicted
+   and finished work that is lost.
+3. **Approval.** Wait for explicit approval of that list before any write. Name the
+   branch: a large group of features can live in its own integration branch, with
+   the main documents updated on the default branch.
+4. **Run in order:** `kb-creator` (`update`), `roadmap-generator` (`update`),
+   `design-system` only if a shared token or screen pattern changes, then
+   `agent-instruction` (`update`). **The last one always runs**, even if no rule
+   changes: the instructions are the entry point of every session and point to the
+   files that the previous steps moved or rewrote. An evolution without it is not
+   `done`. Fichas in progress finish as they are; the
+   adjustment goes into a new ficha.
+5. **Check.** Confirm that current documents do not contradict each other, that
+   `CHANGES.md` points to existing files, that no instruction links to
+   `knowledge-base/archivo/`, and in team mode that `fichas verify` passes.
+6. **Record** `{"date", "summary", "approved_by", "status", "files"}` in the
+   top-level `evolutions` list of the state file, without changing `version`,
+   `step` or the foundation phases. Set `status` to `in_progress` before step 4 and
+   `done` after step 5; resume an `in_progress` entry instead of starting another.
+
+ClickUp publication stays in `active-roadmap`, with its own preview. Without a state
+file, run the same steps and skip the record.
 
 ## Checklist and approval
 
